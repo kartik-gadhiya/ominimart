@@ -1,0 +1,47 @@
+/node_modules
+/socket-server
+# /resources/views/admin/logs
+# app/Http/Controllers/LogViewerController.php
+# public/dist/js/socket
+/public/hot
+/public/storage
+/public/uploads
+/public/public/*
+/public/seeder
+public/frontend/assets/img
+
+# Ignore specific files
+Modules/CMS/Resources/assets/js/user-custom.js
+Modules/CMS/Resources/assets/css/user-custom.css
+# Modules/AdsManager
+# Modules/VendorWallet
+Modules/AdsManager copy
+resources/views/admin/products_old
+
+/public/contents
+/uploads
+/storage/laravel-backups
+/storage/*.key
+/vendor
+/design
+/vendor/composer/*.php
+/.idea
+/.vscode
+/.history
+/nbproject
+/.vagrant
+/Modules/Pos/node_modules
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+# robots.txt
+terminat
+.env
+.phpunit.result.cache
+.rnd
+composer.lock
+yarn.lock
+package-lock.json
+/storage/run_queue.lock
+
