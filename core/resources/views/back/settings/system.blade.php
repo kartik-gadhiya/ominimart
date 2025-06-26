@@ -57,6 +57,8 @@
                                             href="#shop">{{ __('Shop & Checkout Page') }}</a>
                                         <a class="nav-link" data-toggle="pill"
                                             href="#footer">{{ __('Footer & Contact Page') }}</a>
+                                        <a class="nav-link" data-toggle="pill"
+                                            href="#links">{{ __('Footer Usefull Links') }}</a>
                                     </div>
                                 </div>
                                 <div class="col-xl-9 col-lg-9">

@@ -191,12 +191,12 @@ body_theme4 @endif
                             <div class="search-box-wrap d-none d-lg-block d-flex">
                                 <div class="search-box-inner align-self-center">
                                     <div class="search-box d-flex">
-                                        <select name="category" id="category_select" class="categoris">
+                                        {{-- <select name="category" id="category_select" class="categoris">
                                             <option value="">{{ __('All') }}</option>
                                             @foreach (DB::table('categories')->whereStatus(1)->get() as $category)
                                                 <option value="{{ $category->slug }}">{{ $category->name }}</option>
                                             @endforeach
-                                        </select>
+                                        </select> --}}
                                         <form class="input-group" id="header_search_form"
                                             action="{{ route('front.catalog') }}" method="get">
                                             <input type="hidden" name="category" value=""

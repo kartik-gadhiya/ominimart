@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\ChieldCategory;
+use App\Models\Gallery;
 use App\Models\Item;
 use App\Models\Order;
 use App\Models\Subcategory;
@@ -173,16 +174,34 @@ class CsvProductController extends Controller
 
                     $input['item_type'] = $line[25];
 
-                    $images_name = $this->uploadImage($line[16], 'images');
+                    $images_name = [$line[16]];
+                    // $images_name = $this->uploadImage($line[16], 'images');
+                    // $input['photo'] = $images_name[1];
+                    // $input['thumbnail'] = $images_name[1];
                     
 
-                    $input['photo'] = $images_name[1];
-                    $input['thumbnail'] = $images_name[1];
+                    $input['photo'] = $images_name[0];
+                    $input['thumbnail'] = $images_name[0];
 
 
 
                     $data = new Item();
                     $data->fill($input)->save();
+
+                    if (!empty($line[35])) {
+                        $photos = explode(',', $line[35]); // split CSV image paths
+
+                        foreach ($photos as $photoPath) {
+                            // Clean and validate if necessary
+                            $photoPath = trim($photoPath);
+                            if ($photoPath) {
+                                Gallery::create([
+                                    'item_id' => $data->id,
+                                    'photo'   => $photoPath,
+                                ]);
+                            }
+                        }
+                    }
                 }
 
                 $i++;
