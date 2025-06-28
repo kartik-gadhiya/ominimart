@@ -47,12 +47,15 @@
     @yield('styleplugins')
 
     <link id="mainStyles" rel="stylesheet" media="screen" href="{{ asset('assets/front/css/styles.min.css') }}">
+    <link id="mainStyles" rel="stylesheet" media="screen" href="{{ asset('assets/front/css/footer.css') }}">
 
     <link id="mainStyles" rel="stylesheet" media="screen" href="{{ asset('assets/front/css/responsive.css') }}">
     <!-- Color css -->
     <link
         href="{{ asset('assets/front/css/color.php?primary_color=') . str_replace('#', '', $setting->primary_color) }}"
         rel="stylesheet">
+
+    @yield('css')
 
     <!-- Modernizr-->
     <script src="{{ asset('assets/front/js/modernizr.min.js') }}"></script>
@@ -438,7 +441,7 @@ body_theme4 @endif
     </div>
     <!--    announcement banner section end   -->
 
-    <!-- Site Footer-->
+    <!-- Site Footer old with laravel blade-->
     <footer class="site-footer">
         <div class="container">
             <div class="row">
@@ -523,6 +526,190 @@ body_theme4 @endif
             <p class="footer-copyright"> {{ $setting->copy_right }}</p>
         </div>
     </footer>
+    <!-- Dynamic Footer with Laravel Blade -->
+    {{-- <footer class="c-foot-main">
+        <!-- Header Section -->
+        <div class="c-foot-header">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 col-md-12 text-start">
+                        <div class="c-foot-contact-item">
+                            <div class="c-foot-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="c-foot-contact-text">{{ __('Toll Free Customer Care') }}</p>
+                                <p class="c-foot-contact-value">{{ $setting->footer_phone ?? '+91-7621000010' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12">
+                        <div class="c-foot-logo">
+                            @if($setting->logo)
+                                <img src="{{ url('/core/public/storage/images/' . $setting->logo) }}" alt="{{ $setting->title }}" class="c-foot-logo-img">
+                            @else
+                                <h2 class="c-foot-logo-text">
+                                    <span class="c-foot-logo-m">M</span><span class="c-foot-logo-fusion">fussion</span>
+                                </h2>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 text-end">
+                        <div class="c-foot-contact-item">
+                            <div class="c-foot-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="c-foot-contact-text">{{ __('Need Live Support?') }}</p>
+                                <p class="c-foot-contact-value">{{ $setting->footer_email ?? 'support@mfussion.com' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="c-foot-content">
+            <div class="container">
+                <div class="c-foot-divider">
+                    <div class="c-foot-star c-foot-star-left">✦</div>
+                    <hr class="c-foot-line" />
+                    <div class="c-foot-star c-foot-star-right">✦</div>
+                </div>
+                <div class="row">
+                    <!-- Address and Social Media -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        @if(!empty($setting->footer_map_embed_link))
+                            <div class="c-foot-map" style="width: 300px; height: 200px; overflow: hidden;">
+                                <div style="width: 100%; height: 100%;">
+                                    {!! $setting->footer_map_embed_link !!}
+                                </div>
+                            </div>
+                        @endif
+                        <div class="c-foot-address">
+                            <i class="fas fa-map-marker-alt c-foot-address-icon"></i>
+                            <p class="c-foot-address-text">{{ $setting->footer_address ?? '83-Idlewood Ct., South San Francisco, California 94080' }}</p>
+                        </div>
+                        
+                        <h5 class="c-foot-social-title">{{ __('FOLLOW US') }}</h5>
+                        <div class="c-foot-social-icons">
+                            @if(isset($setting->social_link))
+                                @php
+                                    $social_data = json_decode($setting->social_link, true);
+                                    $links = $social_data['links'] ?? [];
+                                    $icons = $social_data['icons'] ?? [];
+                                @endphp
+                                @foreach ($links as $link_key => $link)
+                                    @if($link)
+                                        <a href="{{ $link }}" class="c-foot-social-icon" target="_blank" rel="noopener">
+                                            <i class="{{ $icons[$link_key] ?? 'fab fa-globe' }}"></i>
+                                        </a>
+                                    @endif
+                                @endforeach
+                            @else
+                                <!-- Default social icons if no data available -->
+                                <a href="#" class="c-foot-social-icon">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="c-foot-social-icon">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="c-foot-social-icon">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            @endif
+                        </div>
+                        
+                        @if($setting->working_days_from_to && $setting->friday_start && $setting->friday_end)
+                            <div class="c-foot-hours mt-3">
+                                <h6 class="c-foot-hours-title">{{ __('Working Hours') }}</h6>
+                                <p class="c-foot-hours-text">
+                                    <strong>{{ $setting->working_days_from_to }}:</strong><br>
+                                    {{ $setting->friday_start }} - {{ $setting->friday_end }}
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h5 class="c-foot-section-title">{{ __('QUICK LINKS') }}</h5>
+                        <ul class="c-foot-links">
+                            <li><a href="#">{{ __('Home') }}</a></li>
+                            <li><a href="#">{{ __('Shop') }}</a></li>
+                            @if ($setting->is_faq == 1)
+                                <li><a href="{{ route('front.faq') }}">{{ __('FAQ') }}</a></li>
+                            @endif
+                            <li><a href="#">{{ __('Contact') }}</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Useful Links -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5 class="c-foot-section-title">{{ __('USEFUL LINKS') }}</h5>
+                        <ul class="c-foot-links">
+                            @foreach (DB::table('pages')->where('pos', 2)->orWhere('pos', 1)->get() as $page)
+                                <li><a href="{{ route('front.page', $page->slug) }}">{{ $page->title }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <h5 class="c-foot-section-title">{{ __('NEWSLETTER') }}</h5>
+                        <p class="c-foot-newsletter-desc">
+                            {{ __('Subscribe to our Newsletter to receive early discount offers, latest news, sales and promo information.') }}
+                        </p>
+                        
+                        <form class="c-foot-newsletter-form" action="{{ route('front.subscriber.submit') }}" method="post">
+                            @csrf
+                            <div class="c-foot-input-group">
+                                <input type="email" name="email" class="form-control c-foot-newsletter-input" 
+                                    placeholder="{{ __('Enter your email address') }}" required>
+                                <button type="submit" class="c-foot-submit-btn">
+                                    <span>{{ __('Submit') }}</span>
+                                </button>
+                            </div>
+                            <div aria-hidden="true">
+                                <input type="hidden" name="b_c7103e2c981361a6639545bd5_1194bb7544" tabindex="-1">
+                            </div>
+                        </form>
+                        
+                        <!-- Payment Icons -->
+                        <div class="c-foot-payment-section">
+                            <h6 class="c-foot-payment-title">{{ __('We Accept') }}</h6>
+                            <div class="c-foot-payment-icons">
+                                @if($setting->footer_gateway_img)
+                                    <img src="{{ url('/core/public/storage/images/' . $setting->footer_gateway_img) }}" 
+                                        alt="{{ __('Payment Methods') }}" class="c-foot-payment-methods">
+                                @else
+                                    <!-- Default payment icons -->
+                                    <img src="/placeholder.svg?height=30&width=50&text=VISA" alt="Visa" class="c-foot-payment-icon">
+                                    <img src="/placeholder.svg?height=30&width=50&text=MC" alt="Mastercard" class="c-foot-payment-icon">
+                                    <img src="/placeholder.svg?height=30&width=50&text=AMEX" alt="American Express" class="c-foot-payment-icon">
+                                    <img src="/placeholder.svg?height=30&width=50&text=DISC" alt="Discover" class="c-foot-payment-icon">
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="c-foot-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-12 text-center">
+                        <p class="c-foot-copyright">
+                            {{ $setting->copy_right ?? 'Copyright © ' . date('Y') . '. All rights reserved.' }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer> --}}
 
     <!-- Back To Top Button-->
     <a class="scroll-to-top-btn" href="#">

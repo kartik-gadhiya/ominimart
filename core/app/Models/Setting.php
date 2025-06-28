@@ -48,6 +48,7 @@ class Setting extends Model
         'is_range_search',
         'footer_phone',
         'footer_address',
+        'footer_map_embed_link',
         'footer_email',
         'footer_gateway_img',
         'social_link',

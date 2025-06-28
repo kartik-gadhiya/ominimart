@@ -446,8 +446,8 @@
                                                 <li><i class="icon-user"></i>{{ __('Admin') }}</li>
                                                 <li><i class="icon-clock"></i>{{ date('jS F, Y', strtotime($post->created_at)) }}</li>
                                             </ul>
-                                            <p>{{ Str::limit(strip_tags($post->content), 120, '...') }}
-                                            </p>
+                                            <p>{{ Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($post->details)))), 120) }}</p>
+                                            {{-- <p>{{ Str::limit(strip_tags($post->content), 120, '...') }}</p> --}}
                                         </div>
                                     </a>
                                 </div>

@@ -80,9 +80,10 @@ class FrontendController extends Controller
         }
 
         $feature_categories = [];
-        foreach ($feature_category as $key => $cat) {
-            $feature_categories[] = Category::findOrFail($cat);
-        }
+        // foreach ($feature_category as $key => $cat) {
+        //     $feature_categories[] = Category::findOrFail($cat);
+        // }
+        // dd($feature_categories);
 
         $feature_category_items = [];
         if (count($feature_categories)) {
@@ -108,10 +109,12 @@ class FrontendController extends Controller
                 })
                 ->whereStatus(1)->take(10)->orderby('id', 'desc')->get();
         }
+        // dd($feature_category_items);
 
 
         // feature category end
         $home_customize = HomeCutomize::first();
+        // dd($home_customize);
         // popular category
 
         $popular_category_ids = json_decode($home_customize->popular_category, true);
@@ -126,9 +129,10 @@ class FrontendController extends Controller
             }
         }
         $popular_categories = [];
-        foreach ($popular_category as $key => $cat) {
-            $popular_categories[] = Category::findOrFail($cat);
-        }
+        // foreach ($popular_category as $key => $cat) {
+        //     $popular_categories[] = Category::findOrFail($cat);
+        // }
+        // dd($popular_categories);
 
         $popular_category_items = [];
 
@@ -147,6 +151,7 @@ class FrontendController extends Controller
                     $pupular_cateogry_home4[] = Category::with('items')->findOrFail($home4category);
                 }
             }
+            dd($pupular_cateogry_home4);
 
             // dd($pupular_cateogry_home4);
             $category = $popular_categories[$index]->id;

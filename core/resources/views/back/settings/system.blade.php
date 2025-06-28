@@ -898,6 +898,17 @@
                                                                                     placeholder="{{ __('Store Address') }}"
                                                                                     value="{{ $setting->footer_address }}">
                                                                             </div>
+                                                                            <div class="form-group">
+                                                                                <label for="footer_map_embed_link" class="form-label">{{ __("Map Embed Link") }}</label>
+                                                                                <input 
+                                                                                    type="text" 
+                                                                                    name="footer_map_embed_link" 
+                                                                                    id="footer_map_embed_link" 
+                                                                                    class="form-control" 
+                                                                                    value="{{ old('footer_map_embed_link', $setting->footer_map_embed_link ?? '') }}" 
+                                                                                    placeholder="https://www.google.com/maps/embed?pb=...">
+                                                                            </div>
+
 
                                                                             <div class="form-group">
                                                                                 <label

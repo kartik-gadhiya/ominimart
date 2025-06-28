@@ -27,6 +27,7 @@ class SettingRequest extends FormRequest
             return [
                 'title' => 'required|max:255',
                 'footer_address' => 'required|max:255',
+                'footer_map_embed_link' => 'required',
                 'footer_phone' => 'required|max:255',
                 'footer_email' => 'required|max:255',
                 'copy_right' => 'required|max:255',

@@ -3,6 +3,20 @@
 namespace App\Helpers;
 
 use App\Models\Page;
+use Illuminate\Support\Str;
+
+
+function generateSKU($item)
+{
+    $brand = optional($item->brand)->name ?? 'XX'; // Fallback
+    $category = optional($item->category)->name ?? 'CAT';
+
+    $brandCode = strtoupper(Str::slug(Str::limit($brand, 3, ''), ''));
+    $categoryCode = strtoupper(Str::slug(Str::limit($category, 4, ''), ''));
+    $idPart = str_pad($item->id, 6, '0', STR_PAD_LEFT);
+
+    return "{$brandCode}-{$categoryCode}-{$idPart}";
+}
 
 class Helper
 {

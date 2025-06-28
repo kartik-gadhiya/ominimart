@@ -4,6 +4,18 @@
     {{ __('Blog') }}
 @endsection
 
+@section('css')
+   <style>
+        .tag{
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            background-color: #f9f9f9;
+        }
+   </style>
+@endsection
+
 @section('content')
     <!-- Page Title-->
     <div class="page-title">
@@ -43,8 +55,8 @@
                                         <li><i class="icon-clock"></i>{{ date('jS F, Y', strtotime($post->created_at)) }}
                                         </li>
                                     </ul>
-                                    <p>{{ Str::limit(strip_tags($post->details), 120) }}
-                                    </p>
+                                    <p>{{ Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($post->details)))), 120) }}</p>
+                                    {{-- <p>{!! Str::limit(strip_tags($post->details), 120) !!}</p> --}}
                                 </div>
                             </a>
                         </div>
@@ -111,7 +123,7 @@
                     <!-- Widget Tags-->
                     <section class="widget widget-featured-posts card rounded p-4">
                         <h3 class="widget-title">{{ __('Popular Tags') }}</h3>
-                        <div>
+                        <div style="display: flex; flex-wrap: wrap;" class="category-scroll">
                             @foreach ($tags as $tag)
                                 <a class="tag" href="{{ route('front.blog') . '?tag=' . $tag }}">{{ $tag }}</a>
                             @endforeach

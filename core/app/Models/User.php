@@ -12,6 +12,7 @@ class User extends Authenticatable
         'phone',
         'email',
         'password',
+        'salt',
         'photo',
         'email_token',
         'ship_address1',
@@ -28,8 +29,6 @@ class User extends Authenticatable
         'bill_company',
         'state_id',
         'email_verify'
-
-
     ];
 
 

@@ -140,10 +140,40 @@ class CsvProductController extends Controller
 
                 if ($i != 1) {
 
-                    $category_id = $line[31] ? (Category::whereName($line[31])->exists() ? Category::whereName($line[31])->first()->id : 0) : 0;
-                    $subcategory_id = $line[32] ? (SubCategory::whereName($line[32])->exists() ? SubCategory::whereName($line[32])->first()->id : 0) : 0;
-                    $childcategory_id = $line[33] ? (ChieldCategory::whereName($line[33])->exists() ? ChieldCategory::whereName($line[33])->first()->id : 0) : 0;
-                    $brand_id = $line[34] ? (Brand::whereName($line[33])->exists() ? Brand::whereName($line[33])->first()->id : 0) : 0;
+                    // $category_id = $line[31] ? (Category::whereName($line[31])->exists() ? Category::whereName($line[31])->first()->id : 0) : 0;
+                    // $subcategory_id = $line[32] ? (SubCategory::whereName($line[32])->exists() ? SubCategory::whereName($line[32])->first()->id : 0) : 0;
+                    // $childcategory_id = $line[33] ? (ChieldCategory::whereName($line[33])->exists() ? ChieldCategory::whereName($line[33])->first()->id : 0) : 0;
+                    // $brand_id = $line[34] ? (Brand::whereName($line[34])->exists() ? Brand::whereName($line[34])->first()->id : 0) : 0;
+                    $categoryName = trim($line[31]);
+                    $subcategoryName = trim($line[32]);
+                    $childcategoryName = trim($line[33]);
+                    $brandName = trim($line[34]);
+
+                    // Category lookup
+                    $category = $categoryName
+                        ? Category::where('name', $categoryName)->first()
+                        : null;
+                    $category_id = $category?->id ?? 0;
+
+                    // Subcategory lookup (only within found category)
+                    $subcategory = $subcategoryName && $category
+                        ? SubCategory::where('name', $subcategoryName)->where('category_id', $category->id)->first()
+                        : null;
+                    $subcategory_id = $subcategory?->id ?? 0;
+
+                    // Child category lookup (only within found subcategory)
+                    $childcategory = $childcategoryName && $subcategory
+                        ? ChieldCategory::where('name', $childcategoryName)->where('subcategory_id', $subcategory->id)->first()
+                        : null;
+                    $childcategory_id = $childcategory?->id ?? 0;
+
+                    // Brand lookup (no hierarchy assumed)
+                    $brand = $brandName
+                        ? Brand::where('name', $brandName)->first()
+                        : null;
+                    $brand_id = $brand?->id ?? 0;
+
+                    // dd($category_id, $subcategory_id, $childcategory_id, $childcategory_id, $brand_id);
 
                     $input['category_id'] = $category_id;
                     $input['subcategory_id'] = $subcategory_id;
