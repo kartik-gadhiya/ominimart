@@ -18,6 +18,13 @@
     <meta name="og:image" content="{{ url('/core/public/storage/images/' . $item->photo) }}">
     <meta name="og:description" content="{{ $item->meta_description }}">
 @endsection
+@section('css')
+<style>
+    .nav-tabs{
+        text-align: left !important;
+    }
+</style>
+@endsection
 
 
 
@@ -117,6 +124,10 @@
                             @endif
                         @endif
 
+                        @if ($item->item_type == 'normal')
+                            <div class="pt-1 mb-1"><span class="text-medium">{{ __('SKU') }}:</span>
+                             #{{ $item->sku }}</div>
+                        @endif
                         <span class="h3 d-block price-area">
                             @if ($item->previous_price != 0)
                                 <small
@@ -125,8 +136,9 @@
                             <span id="main_price" class="main-price">{{ PriceHelper::grandCurrencyPrice($item) }}</span>
                         </span>
 
-                        <p class="text-muted">{{ $item->sort_details }} <a href="#details"
-                                class="scroll-to">{{ __('Read more') }}</a></p>
+                        @if (!empty($item->sort_details))
+                            <p class="text-muted">{{ $item->sort_details }} <a href="#details" class="scroll-to">{{ __('Read more') }}</a></p>
+                        @endif
 
                         <div class="row margin-top-1x">
                             @foreach ($attributes as $attribute)
@@ -215,10 +227,6 @@
                                         @endforeach
                                     @endif
                                 </div>
-                                @if ($item->item_type == 'normal')
-                                    <div class="pt-1 mb-4"><span class="text-medium">{{ __('SKU') }}:</span>
-                                        #{{ $item->sku }}</div>
-                                @endif
                             </div>
 
                             <div class="mt-4 p-d-f-area">

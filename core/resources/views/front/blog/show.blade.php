@@ -23,6 +23,17 @@
     <meta name="og:description" content="{{ $post->meta_descriptions }}">
 
 @endsection
+@section('css')
+   <style>
+        .tag{
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            background-color: #f9f9f9;
+        }
+   </style>
+@endsection
 
 
 @section('content')
@@ -172,7 +183,7 @@
                     <!-- Widget Tags-->
                     <section class="widget widget-featured-posts card rounded p-4">
                         <h3 class="widget-title">{{ __('Popular Tags') }}</h3>
-                        <div>
+                        <div class="category-scroll">
                             @foreach ($tags as $tag)
                                 <a class="tag"
                                     href="{{ route('front.blog') . '?tag=' . $tag }}">{{ $tag }}</a>

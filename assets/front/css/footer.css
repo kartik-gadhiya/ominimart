@@ -306,3 +306,189 @@
     justify-content: center;
   }
 }
+
+
+ /* Shop Category Dropdown Styles - Simple Design */
+.shop-dropdown {
+    position: relative;
+}
+
+.shop-dropdown .t-h-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    padding: 10px 0;
+}
+
+.shop-dropdown:hover .t-h-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Main category links */
+.shop-dropdown .t-h-dropdown-menu > a {
+    display: block;
+    color: #333;
+    text-decoration: none;
+    padding: 0px 15px;
+    font-size: 14px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.shop-dropdown .t-h-dropdown-menu > a:hover {
+    background: #f8f9fa;
+    color: #007bff;
+}
+
+.shop-dropdown .t-h-dropdown-menu > a.active {
+    color: #007bff;
+    background: #f0f8ff;
+}
+
+/* Subcategory dropdown */
+.subcategory-dropdown {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 200px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    padding: 10px 0;
+}
+
+/* Show subcategory dropdown on hover */
+.shop-dropdown .t-h-dropdown-menu > a:hover + .subcategory-dropdown,
+.subcategory-dropdown:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Subcategory links */
+.subcategory-dropdown > a {
+    display: block;
+    color: #555;
+    text-decoration: none;
+    padding: 8px 15px;
+    font-size: 13px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.subcategory-dropdown > a:hover {
+    background: #f8f9fa;
+    color: #007bff;
+}
+
+.subcategory-dropdown > a.active {
+    color: #007bff;
+    background: #f0f8ff;
+}
+
+/* Child category dropdown */
+.childcategory-dropdown {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1002;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    padding: 10px 0;
+}
+
+/* Show child category dropdown on hover */
+.subcategory-dropdown > a:hover + .childcategory-dropdown,
+.childcategory-dropdown:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Child category links */
+.childcategory-dropdown > a {
+    display: block;
+    color: #666;
+    text-decoration: none;
+    padding: 6px 15px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.childcategory-dropdown > a:hover {
+    background: #f8f9fa;
+    color: #007bff;
+}
+
+.childcategory-dropdown > a.active {
+    color: #007bff;
+    background: #f0f8ff;
+}
+
+/* Float right for chevron down icons */
+.float-right {
+    float: right;
+}
+
+/* Padding right for chevron right icons */
+.pr-2 {
+    padding-right: 0.5rem;
+}
+
+/* Margin top for chevron down icons */
+.mt-1 {
+    margin-top: 0.25rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .shop-dropdown .t-h-dropdown-menu {
+        min-width: 250px;
+        left: -50px;
+    }
+    
+    .subcategory-dropdown,
+    .childcategory-dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        margin-left: 20px;
+        margin-top: 5px;
+        background: #f8f9fa;
+    }
+    
+    .shop-dropdown .t-h-dropdown-menu > a:hover + .subcategory-dropdown,
+    .subcategory-dropdown:hover,
+    .subcategory-dropdown > a:hover + .childcategory-dropdown,
+    .childcategory-dropdown:hover {
+        display: block;
+    }
+}
