@@ -547,10 +547,6 @@ body_theme4 @endif
                         <div class="c-foot-logo">
                             @if($setting->logo)
                                 <img src="{{ url('/core/public/storage/images/' . $setting->logo) }}" alt="{{ $setting->title }}" class="c-foot-logo-img">
-                            @else
-                                <h2 class="c-foot-logo-text">
-                                    <span class="c-foot-logo-m">M</span><span class="c-foot-logo-fusion">fussion</span>
-                                </h2>
                             @endif
                         </div>
                     </div>
@@ -638,6 +634,7 @@ body_theme4 @endif
                         <ul class="c-foot-links">
                             <li><a href="#">{{ __('Home') }}</a></li>
                             <li><a href="#">{{ __('Shop') }}</a></li>
+                            <li><a href="#">{{ __('Blog') }}</a></li>
                             @if ($setting->is_faq == 1)
                                 <li><a href="{{ route('front.faq') }}">{{ __('FAQ') }}</a></li>
                             @endif
@@ -647,7 +644,8 @@ body_theme4 @endif
 
                     <!-- Useful Links -->
                     <div class="col-lg-3 col-md-6 mb-4">
-                        <h5 class="c-foot-section-title">{{ __('USEFUL LINKS') }}</h5>
+                        <!-- <h5 class="c-foot-section-title">{{ __('USEFUL LINKS') }}</h5> -->
+                        <h5 class="c-foot-section-title">{{ __('') }}</h5>
                         <ul class="c-foot-links">
                             @foreach (DB::table('pages')->where('pos', 2)->orWhere('pos', 1)->get() as $page)
                                 <li><a href="{{ route('front.page', $page->slug) }}">{{ $page->title }}</a></li>
