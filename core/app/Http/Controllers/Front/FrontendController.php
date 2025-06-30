@@ -300,7 +300,8 @@ class FrontendController extends Controller
     public function product($slug)
     {
 
-        $item = Item::with('category')->whereStatus(1)->whereSlug($slug)->firstOrFail();
+        $item = Item::with(['category', 'brand'])->whereStatus(1)->whereSlug($slug)->firstOrFail();
+        // dd($item->toArray());
         $video = explode('=', $item->video);
         return view('front.catalog.product', [
             'item'          => $item,

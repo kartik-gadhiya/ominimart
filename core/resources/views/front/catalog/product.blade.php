@@ -103,6 +103,27 @@
                         <input type="hidden" value="{{ PriceHelper::setCurrencySign() }}" id="set_currency">
                         <input type="hidden" value="{{ PriceHelper::setCurrencyValue() }}" id="set_currency_val">
                         <input type="hidden" value="{{ $setting->currency_direction }}" id="currency_direction">
+                        <div>
+                        @if (!empty($item->brand) && !empty($item->brand->photo))
+                            <div class="row justify-content-center">
+                                <div class="col-md-12 col-sm-12">
+                                    <div class="d-flex align-items-center p-3">
+                                        <div class="me-3">
+                                            <img 
+                                                src="{{ asset('core/public/storage/images/' . $item->brand->photo) }}" 
+                                                alt="{{ $item->brand->name ?? 'Brand' }}" 
+                                                class="img-fluid rounded"
+                                                style="max-height: 80px; max-width: 100px; object-fit: contain;"
+                                            >
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-0">{{ $item->brand->name ?? 'Brand' }}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+                        </div>
                         <h4 class="mb-2 p-title-main">{{ $item->name }}</h4>
                         <div class="mb-3">
                             <div class="rating-stars d-inline-block gmr-3">
