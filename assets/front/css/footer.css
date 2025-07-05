@@ -492,3 +492,76 @@
         display: block;
     }
 }
+
+  .footer {
+      background-color: #fff;
+      border-top: 2px solid #e3e3e3;
+      font-family: 'Segoe UI', sans-serif;
+      color: #000;
+    }
+    .footer .icon-boxx {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer .icon-boxx i {
+      background-color: #001f4d;
+      color: white;
+      padding: 10px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+    }
+    .footer .logo {
+      font-family: cursive;
+      font-size: 2.5rem;
+      color: #e63946;
+    }
+    .footer .logo span {
+      color: #2c3eaa;
+      font-family: sans-serif;
+      font-weight: 600;
+    }
+    .footer .divider {
+      border-top: 1px solid #bbb;
+      position: relative;
+      margin: 1rem 0;
+    }
+    .footer .divider::before,
+    .footer .divider::after {
+      content: '✦';
+      position: absolute;
+      top: -16px;
+      font-size: 1.25rem;
+      color: #d92d4c;
+    }
+    .footer .divider::before {
+      left: 0;
+    }
+    .footer .divider::after {
+      right: 0;
+    }
+    .footer a {
+      color: #000;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .footer input[type="email"] {
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .footer .submit-btn {
+      background-color: #001f4d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 1.5rem;
+    }
+    .footer .bottom-note {
+      border-top: 1px solid #dcdcdc;
+      padding-top: 1rem;
+      font-size: 0.85rem;
+      color: #444;
+    }
+    

@@ -54,6 +54,7 @@
     <link
         href="{{ asset('assets/front/css/color.php?primary_color=') . str_replace('#', '', $setting->primary_color) }}"
         rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
     @yield('css')
 
@@ -442,7 +443,7 @@ body_theme4 @endif
     <!--    announcement banner section end   -->
 
     <!-- Site Footer old with laravel blade-->
-    <footer class="site-footer">
+    {{-- <footer class="site-footer">
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 col-md-6">
@@ -525,7 +526,7 @@ body_theme4 @endif
             <!-- Copyright-->
             <p class="footer-copyright"> {{ $setting->copy_right }}</p>
         </div>
-    </footer>
+    </footer> --}}
     <!-- Dynamic Footer with Laravel Blade -->
     {{-- <footer class="c-foot-main">
         <!-- Header Section -->
@@ -708,6 +709,111 @@ body_theme4 @endif
             </div>
         </div>
     </footer> --}}
+    <footer class="footer pt-4 pb-2">
+    <div class="container">
+
+        <!-- Header Row -->
+        <div class="row text-center text-md-start align-items-center mb-3">
+            <div class="col-md-4 mb-3">
+                <div class="icon-boxx">
+                <i class="bi bi-telephone-fill"></i>
+                <div>
+                    <small class="d-block">{{ __('Toll Free Customer Care') }}</small>
+                    <strong>{{ $setting->footer_phone ?? '+91-7621000010' }}</strong>
+                </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+                <div class="logo">
+                    <a href="{{ url('/') }}">
+                        {{-- M<span>fussion</span> --}}
+                        @if($setting->logo)
+                            <img src="{{ url('/core/public/storage/images/' . $setting->logo) }}" alt="{{ $setting->title }}" class="c-foot-logo-img">
+                        @endif
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end mb-3">
+                <div class="icon-boxx justify-content-md-end">
+                <i class="bi bi-envelope-fill"></i>
+                <div>
+                    <small class="d-block">{{ __('Need Live Support?') }}</small>
+                    <strong>{{ $setting->footer_email ?? 'support@mfussion.com' }}</strong>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Divider -->
+        <div class="divider"></div>
+
+        <!-- Middle Row -->
+        <div class="row mt-4 text-center text-md-start">
+        <div class="col-md-4 mb-4">
+            {{-- <img src="{{ $setting->footer_map_embed_link ? asset('/core/public/storage/images/' . $setting->footer_map_embed_link) : 'https://via.placeholder.com/260x150.png?text=Map+Location' }}" class="img-fluid rounded mb-2" alt="Map"> --}}
+             <div>
+                {!! $setting->footer_map_embed_link !!}
+            </div>
+            <p><i class="bi bi-geo-alt-fill me-2"></i>{!! nl2br(e($setting->footer_address ?? '83-Idlewood Ct., South San Francisco, California 94080')) !!}</p>
+            <div class="mt-3">
+            <h6>{{ __('FOLLOW US') }}</h6>
+            @php
+                $social = json_decode($setting->social_link ?? '{}', true);
+                $links = $social['links'] ?? [];
+                $icons = $social['icons'] ?? [];
+            @endphp
+            @foreach($links as $index => $link)
+                <a href="{{ $link }}" class="me-2"><i class="{{ $icons[$index] ?? 'bi bi-globe' }} fs-5"></i></a>
+            @endforeach
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <h6 class="fw-bold">{{ __('QUICK LINKS') }}</h6>
+            <div class="row">
+            <div class="col-6">
+                <ul class="list-unstyled">
+                <li><a href="{{ url('/') }}">{{ __('Home') }}</a></li>
+                {{-- <li><a href="{{ route('front.faq') }}">{{ __('FAQ') }}</a></li> --}}
+                <li><a href="{{ route('front.catalog') }}">{{ __('Shop') }}</a></li>
+                <li><a href="{{ route('front.blog') }}">{{ __('Blog') }}</a></li>
+                <li><a href="{{ route('front.contact') }}">{{ __('Contact') }}</a></li>
+                </ul>
+            </div>
+            <div class="col-6">
+                <ul class="list-unstyled">
+                @foreach(DB::table('pages')->whereIn('pos', [1, 2])->get() as $page)
+                    <li><a href="{{ route('front.page', $page->slug) }}">{{ $page->title }}</a></li>
+                @endforeach
+                </ul>
+            </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <h6 class="fw-bold">{{ __('NEWSLETTER') }}</h6>
+            <form class="mb-3" method="POST" action="{{ route('front.subscriber.submit') }}">
+            @csrf
+            <input type="email" name="email" class="form-control mb-2" placeholder="{{ __('Enter your email address') }}" required>
+            <button class="submit-btn" type="submit">{{ __('Submit') }}</button>
+            </form>
+            <div class="d-flex flex-wrap gap-2">
+            @if($setting->footer_gateway_img)
+                <img src="{{ asset('/core/public/storage/images/' . $setting->footer_gateway_img) }}" alt="Payment Methods" class="img-fluid">
+            @endif
+            </div>
+        </div>
+        </div>
+
+        <!-- Bottom Note -->
+        <div class="text-center mt-4 bottom-note">
+        {!! $setting->copy_right ?? 'Copyright ©️ 2025. Mfussion.com, All rights reserved,
+        Venture of Takeit2day.com, Powered by Himex Infotech.' !!}
+        </div>
+    </div>
+    </footer>
+
+
 
     <!-- Back To Top Button-->
     <a class="scroll-to-top-btn" href="#">
