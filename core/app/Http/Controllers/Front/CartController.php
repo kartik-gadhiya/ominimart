@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Session;
 
 class CartController extends Controller
 {
+    protected $repository;
     /**
      * Constructor Method.
      *

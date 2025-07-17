@@ -60,7 +60,7 @@
         </table>
     </section>
 
-    @if (PriceHelper::CheckDigital() == true)
+    {{-- @if (PriceHelper::CheckDigital() == true)
     <section class="card widget widget-featured-posts widget-order-summary p-4">
         <h3 class="widget-title">{{ __('Shipping Options') }}</h3>
         <div class="row">
@@ -120,7 +120,7 @@
         </div>
 
     </section>
-    @endif
+    @endif --}}
 
 
 

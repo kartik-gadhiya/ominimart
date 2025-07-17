@@ -2,6 +2,7 @@
 
 // ************************************ ADMIN PANEL **********************************************
 
+use App\Http\Controllers\Back\DeliveryRateController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -156,6 +157,10 @@ Route::group(['middleware' => ['adminlocalize', 'demo']], function () {
             //------------ PAYMENT SETTING ------------
             Route::get('/setting/payment', 'Back\PaymentSettingController@payment')->name('back.setting.payment');
             Route::post('/setting/payment/update', 'Back\PaymentSettingController@update')->name('back.setting.payment.update');
+
+            //------------ DELIVERTY SETTING ------------
+            Route::resource('delivery', 'Back\DeliveryRateController', ['as' => 'back', 'except' => 'show']);
+            Route::get('delivery/status/{id}/{status}', [DeliveryRateController::class, 'status'])->name('back.delivery.status');
         });
 
         Route::group(['middleware' => 'permissions:System Backup'], function () {

@@ -160,6 +160,11 @@
                         <span class="sub-item">{{ __('Payment') }}</span>
                     </a>
                 </li>
+                <li>
+                    <a class="sub-link" href="{{ route('back.delivery.index') }}">
+                        <span class="sub-item">{{ __('Delivery Rate') }}</span>
+                    </a>
+                </li>
             </ul>
         </div>
     </li>
