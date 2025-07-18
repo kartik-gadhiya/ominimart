@@ -17,6 +17,7 @@ use App\{
 use App\Helpers\PriceHelper;
 use App\Helpers\SmsHelper;
 use App\Models\Currency;
+use App\Models\DeliveryRate;
 use App\Models\Item;
 use App\Models\Setting;
 use App\Models\ShippingService;
@@ -56,58 +57,169 @@ class CheckoutController extends Controller
         $this->__paypalConstruct();
     }
 
-    public function checkoutPage()
-    {
+    // public function checkoutPage()
+    // {
 
-        if (!Session::has('cart')) {
-            return redirect(route('front.cart'));
-        }
+    //     if (!Session::has('cart')) {
+    //         return redirect(route('front.cart'));
+    //     }
+    //     $data['user'] = Auth::user();
+    //     $cart = Session::get('cart');
+
+    //     $total_tax = 0;
+    //     $cart_total = 0;
+    //     $total = 0;
+
+    //     foreach ($cart as $key => $items) {
+
+    //         $total += ($items['main_price'] + $items['attribute_price']) * $items['qty'];
+    //         $cart_total = $total;
+    //         $item = Item::findOrFail($key);
+    //         if ($item->tax) {
+    //             $total_tax += $item::taxCalculate($item) * $items['qty'];
+    //         }
+    //     }
+
+    //     $shipping = [];
+
+    //     $discount = [];
+    //     if (Session::has('coupon')) {
+    //         $discount = Session::get('coupon');
+    //     }
+
+    //     if (!PriceHelper::Digital()) {
+    //         $shipping = null;
+    //     }
+
+    //     $grand_total = ($cart_total  + $total_tax);
+    //     $grand_total = $grand_total - ($discount ? $discount['discount'] : 0);
+    //     $state_tax = Auth::check() && Auth::user()->state_id ? ($cart_total * Auth::user()->state->price) / 100 : 0;
+    //     $grand_total = $grand_total + $state_tax;
+
+
+    //     $total_amount = $grand_total;
+
+    //     $data['cart'] = $cart;
+    //     $data['cart_total'] = $cart_total;
+    //     $data['grand_total'] = $total_amount;
+    //     $data['discount'] = $discount;
+    //     $data['shipping'] = $shipping;
+    //     $data['tax'] = $total_tax;
+    //     $data['payments'] = PaymentSetting::whereStatus(1)->get();
+
+    //     return view('front.checkout.index', $data);
+    // }
+
+    public function checkoutPage(Request $request)
+    {
+        if (!Session::has('cart')) return redirect(route('front.cart'));
+
         $data['user'] = Auth::user();
         $cart = Session::get('cart');
 
         $total_tax = 0;
         $cart_total = 0;
-        $total = 0;
+        $delivery_charge = 0;
 
-        foreach ($cart as $key => $items) {
+        $country_id = old('bill_country') ?? (Auth::check() ? Auth::user()->bill_country : null);
 
-            $total += ($items['main_price'] + $items['attribute_price']) * $items['qty'];
-            $cart_total = $total;
-            $item = Item::findOrFail($key);
+        // Get delivery rate if country selected
+        $rate = $country_id ? DeliveryRate::where('country_id', $country_id)->first() : null;
+
+        foreach ($cart as $item_id => $cartItem) {
+            $qty = $cartItem['qty'];
+            $main_price = $cartItem['main_price'];
+            $attribute_price = $cartItem['attribute_price'];
+
+            $cart_total += ($main_price + $attribute_price) * $qty;
+
+            $item = Item::findOrFail($item_id);
             if ($item->tax) {
-                $total_tax += $item::taxCalculate($item) * $items['qty'];
+                $total_tax += $item::taxCalculate($item) * $qty;
+            }
+
+            // Apply delivery charge logic per product
+            if ($rate) {
+                if ($qty > 0) {
+                    $delivery_charge += $rate->first_item_charge;
+                    if ($qty > 1) {
+                        $delivery_charge += $rate->additional_item_charge * ($qty - 1);
+                    }
+                }
             }
         }
 
         $shipping = [];
-
-        $discount = [];
-        if (Session::has('coupon')) {
-            $discount = Session::get('coupon');
-        }
-
         if (!PriceHelper::Digital()) {
             $shipping = null;
         }
 
-        $grand_total = ($cart_total  + $total_tax);
-        $grand_total = $grand_total - ($discount ? $discount['discount'] : 0);
+        $discount = Session::get('coupon') ?? [];
         $state_tax = Auth::check() && Auth::user()->state_id ? ($cart_total * Auth::user()->state->price) / 100 : 0;
-        $grand_total = $grand_total + $state_tax;
 
-
-        $total_amount = $grand_total;
+        $grand_total = $cart_total + $total_tax + $delivery_charge + $state_tax - ($discount['discount'] ?? 0);
 
         $data['cart'] = $cart;
         $data['cart_total'] = $cart_total;
-        $data['grand_total'] = $total_amount;
+        $data['grand_total'] = $grand_total;
         $data['discount'] = $discount;
-        $data['shipping'] = $shipping;
         $data['tax'] = $total_tax;
+        $data['shipping'] = $shipping;
+        $data['delivery_charge'] = $delivery_charge;
         $data['payments'] = PaymentSetting::whereStatus(1)->get();
 
         return view('front.checkout.index', $data);
     }
+
+    public function getDeliveryCharge(Request $request)
+    {
+        $country_id = $request->country_id;
+        // $rate = DeliveryRate::where('country_id', $country_id)->first();
+        $rate = DeliveryRate::whereHas('country', function ($query) use ($country_id) {
+            $query->where('name', $country_id);
+        })->first();
+
+        $cart = Session::get('cart');
+        $delivery_charge = 0;
+        $cart_total = 0;
+        $total_tax = 0;
+
+        foreach ($cart as $item_id => $cartItem) {
+            $qty = $cartItem['qty'];
+            $main_price = $cartItem['main_price'];
+            $attribute_price = $cartItem['attribute_price'];
+            $cart_total += ($main_price + $attribute_price) * $qty;
+
+            $item = Item::findOrFail($item_id);
+            if ($item->tax) {
+                $total_tax += $item::taxCalculate($item) * $qty;
+            }
+
+            // Apply delivery logic per product
+            if ($rate) {
+                if ($qty > 0) {
+                    $delivery_charge += $rate->first_item_charge;
+                    if ($qty > 1) {
+                        $delivery_charge += $rate->additional_item_charge * ($qty - 1);
+                    }
+                }
+            }
+        }
+
+        $discount = Session::get('coupon') ?? [];
+        $state_tax = Auth::check() && Auth::user()->state_id ? ($cart_total * Auth::user()->state->price) / 100 : 0;
+
+        $grand_total = $cart_total + $total_tax + $delivery_charge + $state_tax - ($discount['discount'] ?? 0);
+
+        return response()->json([
+            'delivery_charge' => $delivery_charge,
+            'delivery_charge_formatted' => PriceHelper::setCurrencyPrice($delivery_charge),
+            'grand_total' => $grand_total,
+            'grand_total_formatted' => PriceHelper::setCurrencyPrice($grand_total),
+        ]);
+    }
+
+
 
     public function ship_address()
     {

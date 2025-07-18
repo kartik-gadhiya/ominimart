@@ -52,6 +52,21 @@
                         {{ PriceHelper::setCurrencyPrice($shipping ? $shipping->price : 0) }}</td>
                 </tr>
             @endif
+            {{-- @if (isset($delivery_charge) && $delivery_charge > 0)
+                <tr class="set__delivery_price_tr">
+                    <td>{{ __('Delivery Charge') }}:</td>
+                    <td class="text-gray-dark set__delivery_price">
+                        {{ PriceHelper::setCurrencyPrice($delivery_charge) }}
+                    </td>
+                </tr>
+            @endif --}}
+            <tr>
+                <td>{{ __('Delivery Charge') }}</td>
+                <td class="text-gray-dark set__delivery_price">
+                    {{ PriceHelper::setCurrencyPrice($delivery_charge ?? 0) }}
+                </td>
+            </tr>
+
             <tr>
                 <td class="text-lg text-primary">{{ __('Order total') }}</td>
                 <td class="text-lg text-primary grand_total_set">{{ PriceHelper::setCurrencyPrice($grand_total) }}
@@ -214,4 +229,16 @@
             }
         });
     </script>
+
+    <script>
+        $('#billing-country').on('change', function () {
+            let countryId = $(this).val();
+            $.get('{{ route("front.country.delivery.charge") }}', { country_id: countryId }, function (res) {
+                $('.set__delivery_price').text(res.delivery_charge_formatted);
+                $('.grand_total_set').text(res.grand_total_formatted);
+            });
+        });
+    </script>
+
+
 @endsection

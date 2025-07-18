@@ -439,6 +439,8 @@ Route::group(['middleware' => 'maintainance'], function () {
         Route::get('/checkout/cancle', 'Front\CheckoutController@paymentCancle')->name('front.checkout.cancle');
         Route::get('/checkout/redirect', 'Front\CheckoutController@paymentRedirect')->name('front.checkout.redirect');
         Route::get('/checkout/mollie/notify', 'Front\CheckoutController@mollieRedirect')->name('front.checkout.mollie.redirect');
+        Route::get('/get-delivery-charge', 'Front\CheckoutController@getDeliveryCharge')->name('front.country.delivery.charge');
+
 
         Route::get('/checkout', 'Front\CheckoutController@checkoutPage')->name('front.checkout');
 
