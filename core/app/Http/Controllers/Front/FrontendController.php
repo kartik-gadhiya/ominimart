@@ -151,7 +151,7 @@ class FrontendController extends Controller
                     $pupular_cateogry_home4[] = Category::with('items')->findOrFail($home4category);
                 }
             }
-            dd($pupular_cateogry_home4);
+            // dd($pupular_cateogry_home4);
 
             // dd($pupular_cateogry_home4);
             $category = $popular_categories[$index]->id;

@@ -187,6 +187,36 @@
         </div>
     @endif
 
+    @if ($setting->is_popular_brand == 1)
+        <section class="brand-section mt-30 mb-60">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-lg-12 ">
+                        <div class="section-title">
+                            <h2 class="h3">{{ __('Popular Brands') }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="brand-slider owl-carousel">
+                            @foreach ($brands as $brand)
+                                <div class="slider-item">
+                                    <a class="text-center"
+                                        href="{{ route('front.catalog') . '?brand=' . $brand->slug }}">
+                                        <img class="d-block hi-50 lazy"
+                                            data-src="{{ url('/core/public/storage/images/' . $brand->photo) }}"
+                                            alt="{{ $brand->name }}" title="{{ $brand->name }}">
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
 
     @if ($setting->is_three_c_b_first == 1)
         <div class="bannner-section mt-60">
@@ -719,36 +749,6 @@
                         </div>
                     @endforeach
 
-                </div>
-            </div>
-        </section>
-    @endif
-
-    @if ($setting->is_popular_brand == 1)
-        <section class="brand-section mt-30 mb-60">
-            <div class="container ">
-                <div class="row">
-                    <div class="col-lg-12 ">
-                        <div class="section-title">
-                            <h2 class="h3">{{ __('Popular Brands') }}</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="brand-slider owl-carousel">
-                            @foreach ($brands as $brand)
-                                <div class="slider-item">
-                                    <a class="text-center"
-                                        href="{{ route('front.catalog') . '?brand=' . $brand->slug }}">
-                                        <img class="d-block hi-50 lazy"
-                                            data-src="{{ url('/core/public/storage/images/' . $brand->photo) }}"
-                                            alt="{{ $brand->name }}" title="{{ $brand->name }}">
-                                    </a>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
