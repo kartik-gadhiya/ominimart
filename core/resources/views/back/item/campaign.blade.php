@@ -20,7 +20,7 @@
     {{-- Create Table Btn --}}
 
 	<!-- DataTales -->
-	<div class="card shadow mb-4">
+	<div class="card shadow mb-4 d-none">
 		<div class="card-body">
             @include('alerts.alerts')
             <form action="{{route('back.setting.update')}}" method="POST">
@@ -55,6 +55,20 @@
                         </div>
                     </div>
                 </div>
+            </form>
+		</div>
+	</div>
+	<div class="card shadow mb-4">
+		<div class="card-body">
+            @include('alerts.alerts')
+            <form action="{{ route('back.campaign.save_short_description') }}" method="POST">
+                @csrf
+                <div class="form-group">
+                    <label for="product_short_descriptions">{{ __('Product Short Descriptions') }}</label>
+                    <textarea class="form-control" name="product_short_descriptions" rows="6" placeholder="Enter short descriptions...">{{ $extra_settings->product_short_descriptions ?? '' }}</textarea>
+                    <small class="text-muted">{{ __('Save manually, plain text.') }}</small>
+                </div>
+                <button type="submit" class="btn btn-info">{{ __('Save Descriptions') }}</button>
             </form>
 		</div>
 	</div>

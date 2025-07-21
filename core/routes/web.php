@@ -71,6 +71,8 @@ Route::group(['middleware' => ['adminlocalize', 'demo']], function () {
             // Campain offer.
             Route::resource('/campaign', 'Back\CampaignController', ['as' => 'back', 'except' => 'show']);
             Route::get('campaign/status/{id}/{status}/{type}', 'Back\CampaignController@status')->name('back.campaign.status');
+            Route::post('campaign/product-short-description', 'Back\CampaignController@saveProductShortDescriptions')->name('back.campaign.save_short_description');
+
 
             // --------- DIGITAL PRODUCT -----------//
             Route::get('/digital/create', 'Back\ItemController@deigitalItemCreate')->name('back.digital.item.create');

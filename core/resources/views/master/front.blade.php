@@ -123,7 +123,7 @@ body_theme4 @endif
                     </div>
                     <div class="col-md-6 text-center">
                         <div class="t-m-s-a">
-                            <a class="track-order-link">{{ __('mfussion.com IS VENTURE of takeit2day.com, perfume people.') }}</a>
+                            <a class="track-order-link">{{ __('mfussion.com - venture of takeit2day.com, perfume people since 2014.') }}</a>
                         </div>
                     </div>
                     <div class="col-md-3">

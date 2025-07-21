@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Back;
 
 use App\Http\Controllers\Controller;
 use App\Models\CampaignItem;
+use App\Models\ExtraSetting;
 use App\Models\Item;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,19 @@ class CampaignController extends Controller
     {
         $this->middleware('auth:admin');
         $this->middleware('adminlocalize');
+    }
+
+    public function saveProductShortDescriptions(Request $request)
+    {
+        $request->validate([
+            'product_short_descriptions' => 'nullable|string',
+        ]);
+
+        $setting = ExtraSetting::first(); // Or findOrFail(1) if only one row
+        $setting->product_short_descriptions = $request->product_short_descriptions;
+        $setting->save();
+
+        return redirect()->back()->with('success', 'Product short descriptions updated successfully.');
     }
 
 

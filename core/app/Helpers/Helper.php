@@ -2,6 +2,7 @@
 
 namespace App\Helpers;
 
+use App\Models\ExtraSetting;
 use App\Models\Page;
 use Illuminate\Support\Str;
 
@@ -38,6 +39,24 @@ class Helper
         $html .= str_repeat($emptyStar, $emptyStarCount);
 
         return $html;
+    }
+
+    /**
+     * Get value from extra_settings table by column name
+     *
+     * @param string $key
+     * @param mixed $default
+     * @return mixed
+     */
+    public static function extraSetting(string $key, $default = null)
+    {
+        static $setting = null;
+
+        if (is_null($setting)) {
+            $setting = ExtraSetting::first(); // assuming single row
+        }
+
+        return $setting->$key ?? $default;
     }
     
     public static function getHref($link){

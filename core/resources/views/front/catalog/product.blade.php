@@ -208,9 +208,11 @@
                                     @endif
 
                                 </div>
-
                             </div>
                         </div>
+                        <b class="py-3">
+                            {{ Helper::extraSetting('product_short_descriptions') }}
+                        </b>
 
                         <div class="div">
                             <div class="t-c-b-area">
