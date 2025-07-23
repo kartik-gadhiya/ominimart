@@ -19,7 +19,7 @@
                         </a>
 
                         {{-- Category dropdown menu --}}
-                        <div class="t-h-dropdown-menu">
+                        {{-- <div class="t-h-dropdown-menu">
                             @foreach ($categories as $pcategory)
                                 <a class="@if(request('category') == $pcategory->slug) active @endif" href="{{route('front.catalog').'?category='.$pcategory->slug}}">
                                     <i class="icon-chevron-right pr-2"></i>
@@ -29,7 +29,6 @@
                                     @endif
                                 </a>
                                 
-                                {{-- Subcategories --}}
                                 @if ($pcategory->subcategory->count() > 0)
                                     <div class="subcategory-dropdown">
                                         @foreach ($pcategory->subcategory as $scategory)
@@ -41,7 +40,6 @@
                                                 @endif
                                             </a>
                                             
-                                            {{-- Child categories --}}
                                             @if ($scategory->childcategory->count() > 0)
                                                 <div class="childcategory-dropdown">
                                                     @foreach ($scategory->childcategory as $childcategory)
@@ -57,12 +55,61 @@
                                 @endif
                             @endforeach
                             
-                            {{-- View all categories link --}}
                             <a href="{{route('front.catalog')}}">
                                 <i class="icon-chevron-right pr-2"></i>
                                 {{ __('All Categories')}}
                             </a>
+                        </div> --}}
+                        <div class="t-h-dropdown-menu">
+                            @foreach ($categories->sortBy(function($item) {
+                                return $item->name == 'Perfumes' ? 0 : ($item->name == 'Jewelry' ? 1 : 2);
+                            }) as $pcategory)
+                                <a class="@if(request('category') == $pcategory->slug) active @endif"
+                                href="{{ route('front.catalog').'?category='.$pcategory->slug }}">
+                                    <i class="icon-chevron-right pr-2"></i>
+                                    {{ $pcategory->name }}
+                                    @if ($pcategory->subcategory->count() > 0 && $pcategory->name !== 'Jewelry')
+                                        <i class="icon-chevron-down float-right mt-1"></i>
+                                    @endif
+                                </a>
+
+                                {{-- Subcategories --}}
+                                @if ($pcategory->subcategory->count() > 0 && $pcategory->name !== 'Jewelry')
+                                    <div class="subcategory-dropdown">
+                                        @foreach ($pcategory->subcategory as $scategory)
+                                            <a class="@if(request('subcategory') == $scategory->slug) active @endif"
+                                            href="{{ route('front.catalog').'?subcategory='.$scategory->slug }}">
+                                                <i class="icon-chevron-right pr-2"></i>
+                                                {{ $scategory->name }}
+                                                @if ($scategory->childcategory->count() > 0)
+                                                    <i class="icon-chevron-down float-right mt-1"></i>
+                                                @endif
+                                            </a>
+
+                                            {{-- Child categories --}}
+                                            @if ($scategory->childcategory->count() > 0)
+                                                <div class="childcategory-dropdown">
+                                                    @foreach ($scategory->childcategory as $childcategory)
+                                                        <a class="@if(request('childcategory') == $childcategory->slug) active @endif"
+                                                        href="{{ route('front.catalog').'?childcategory='.$childcategory->slug }}">
+                                                            <i class="icon-chevron-right pr-2"></i>
+                                                            {{ $childcategory->name }}
+                                                        </a>
+                                                    @endforeach
+                                                </div>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                @endif
+                            @endforeach
+
+                            {{-- View all categories link --}}
+                            <a href="{{ route('front.catalog') }}">
+                                <i class="icon-chevron-right pr-2"></i>
+                                {{ __('All Categories') }}
+                            </a>
                         </div>
+
                     </li>
                 @else
                     {{-- Regular menu items without children --}}
