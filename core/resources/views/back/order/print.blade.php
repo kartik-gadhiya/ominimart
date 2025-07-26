@@ -297,7 +297,8 @@
                                                     @if (json_decode($order->state_price, true))
                                                         <tr>
                                                             <td class="px-0 border-top border-top-2">
-                                                                <span class="text-muted">{{ __('State Tax') }}</span>
+                                                                {{-- <span class="text-muted">{{ __('State Tax') }}</span> --}}
+                                                                <span class="text-muted">{{ __('Delivery Charges') }}</span>
                                                             </td>
                                                             <td class="px-0 text-right border-top border-top-2"
                                                                 colspan="5">

@@ -18,6 +18,7 @@ use App\Models\Order;
 use App\Models\ShippingService;
 use App\Models\State;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -25,7 +26,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Session;
 
-use function GuzzleHttp\json_decode;
+// use function GuzzleHttp\json_decode;
 
 trait StripeCheckout
 {
@@ -40,7 +41,6 @@ trait StripeCheckout
 
     public function stripeSubmit($data)
     {
-
         $user = Auth::user();
         $setting = Setting::first();
         $cart = Session::get('cart');
@@ -70,20 +70,28 @@ trait StripeCheckout
         if (!PriceHelper::Digital()) {
             $shipping = null;
         } else {
-            $shipping = ShippingService::findOrFail($data['shipping_id']);
+            // $shipping = ShippingService::findOrFail($data['shipping_id']) ?? null;
+            $shipping = null;
         }
 
-        $orderData['state'] =  $data['state_id'] ? json_encode(State::findOrFail($data['state_id']), true) : null;
+        $orderData['state'] = $data['state_id'] ? json_encode(State::findOrFail($data['state_id'])) : json_encode(new \stdClass);
+
+        // Delivery Charge Logic
+        $delivery_charge = PriceHelper::getDeliveryCharge($cart, $data['bill_country']);
+
         $grand_total = ($cart_total + ($shipping ? $shipping->price : 0)) + $total_tax;
         $grand_total = $grand_total - ($discount ? $discount['discount'] : 0);
         $grand_total += PriceHelper::StatePrce($data['state_id'], $cart_total);
+        $grand_total += $delivery_charge;
+
         $total_amount = PriceHelper::setConvertPrice($grand_total);
 
         $orderData['cart'] = json_encode($cart, true);
         $orderData['discount'] = json_encode($discount, true);
         $orderData['shipping'] = json_encode($shipping, true);
         $orderData['tax'] = $total_tax;
-        $orderData['state_price'] = PriceHelper::StatePrce($data['state_id'], $cart_total);
+        // $orderData['state_price'] = PriceHelper::StatePrce($data['state_id'], $cart_total);
+        $orderData['state_price'] = $delivery_charge;
         $orderData['shipping_info'] = json_encode(Session::get('shipping_address'), true);
         $orderData['billing_info'] = json_encode(Session::get('billing_address'), true);
         $orderData['payment_method'] = 'Stripe';
@@ -159,20 +167,24 @@ trait StripeCheckout
             }
 
             $order_input_data = Session::get('order_input_data');
-            if (!PriceHelper::Digital()) {
+             if (!PriceHelper::Digital()) {
                 $shipping = null;
             } else {
-                $shipping = ShippingService::findOrFail($order_input_data['shipping_id']);
+                // $shipping = ShippingService::findOrFail($data['shipping_id']) ?? null;
+                $shipping = null;
             }
             $discount = [];
             if (Session::has('coupon')) {
                 $discount = Session::get('coupon');
             }
 
+            // Delivery Charge Logic
+            $delivery_charge = PriceHelper::getDeliveryCharge($cart, $order_input_data['bill_country']);
 
             $grand_total = ($cart_total + ($shipping ? $shipping->price : 0)) + $total_tax;
             $grand_total = $grand_total - ($discount ? $discount['discount'] : 0);
             $grand_total += PriceHelper::StatePrce($order_input_data['state_id'], $cart_total);
+            $grand_total += $delivery_charge;
 
             $total_amount = PriceHelper::setConvertPrice($grand_total);
 
@@ -217,7 +229,9 @@ trait StripeCheckout
             if ($setting->is_twilio == 1) {
                 // message
                 $sms = new SmsHelper();
-                $user_number = json_decode($order->billing_info, true)['bill_phone'];
+                // $user_number = json_decode($order->billing_info, true)['bill_phone'];
+                $billingInfo = json_decode($order->billing_info, true);
+                $user_number = $billingInfo['bill_phone'] ?? null;
                 if ($user_number) {
                     $sms->SendSms($user_number, "'purchase'", $order->transaction_number);
                 }

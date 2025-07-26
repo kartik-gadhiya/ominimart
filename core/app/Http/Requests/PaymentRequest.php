@@ -38,8 +38,8 @@ class PaymentRequest extends FormRequest
 
         if($this->single_page_checkout == 1){
             return [
-                'state_id' => $state,
-                "shipping_id" => $shipping,
+                // 'state_id' => $state,
+                // "shipping_id" => $shipping,
                 'bill_first_name' => 'required',
                 'bill_last_name' => 'required',
                 'bill_email' => 'required',
@@ -47,6 +47,7 @@ class PaymentRequest extends FormRequest
                 'bill_address1' => 'required',
                 'bill_city' => 'required',
                 'bill_zip' => 'required',
+                'bill_country' => 'required',
             ];
         }else{
             return [

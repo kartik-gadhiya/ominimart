@@ -632,6 +632,7 @@ class CheckoutController extends Controller
 
         $paypal_supported = ['USD', 'EUR', 'AUD', 'BRL', 'CAD', 'HKD', 'JPY', 'MXN', 'NZD', 'PHP', 'GBP', 'RUB'];
         $paystack_supported = ['NGN', "GHS", "USD", "ZAR", "KES"];
+
         switch ($input['payment_method']) {
 
             case 'Stripe':

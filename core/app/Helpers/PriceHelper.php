@@ -4,11 +4,14 @@ namespace App\Helpers;
 
 use App\Models\AttributeOption;
 use App\Models\Currency;
+use App\Models\DeliveryRate;
 use App\Models\Item;
 use App\Models\PaymentSetting;
 use App\Models\Setting;
 use App\Models\State;
 use App\Models\Transaction;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
 class PriceHelper
@@ -504,4 +507,26 @@ class PriceHelper
         Session::put('shipping_address', $shipping);
     }
 
+    public static function getDeliveryCharge($cart, $countryName)
+    {
+        $totalDeliveryCharge = 0;
+        
+        // Find the delivery rate by country name using relationship
+        $deliveryRate = DeliveryRate::whereHas('country', function ($query) use ($countryName) {
+            $query->where('name', $countryName);
+        })->first();
+        if (!$deliveryRate) {
+            return 0;
+        }
+
+        foreach ($cart as $itemId => $item) {
+            $qty = $item['qty'];
+            $totalDeliveryCharge += $deliveryRate->first_item_charge;
+            if ($qty > 1) {
+                $totalDeliveryCharge += ($qty - 1) * $deliveryRate->additional_item_charge;
+            }
+        }
+
+        return $totalDeliveryCharge;
+    }
 }

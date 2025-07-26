@@ -186,6 +186,7 @@
 @section('script')
     <script>
         // Show the modal on #single_checkout_payment change
+        // /|*
         $(document).on("click", "#single_checkout_payment", function() {
             let keyword = $('.payment_gateway').val();
             let modalElement = document.getElementById(keyword);
@@ -196,7 +197,8 @@
                 modal.show();
 
                 // Get all input fields from the #checkoutBilling form
-                let allinput = $("#checkoutBilling input");
+                // let allinput = $("#checkoutBilling input");
+                let allinput = $("#checkoutBilling").find("input, select");
 
                 // Clear the modal form before appending new hidden inputs
                 $(modalElement).find('form').html(); // Clear modal form content
