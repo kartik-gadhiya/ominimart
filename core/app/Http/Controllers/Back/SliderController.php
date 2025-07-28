@@ -62,9 +62,9 @@ class SliderController extends Controller
         $request->validate([
             'logo' => 'image',
             'photo' => 'required|image',
-            'title' => 'required|max:100',
-            'link' => 'required|max:255',
-            'details' => 'required|max:255',
+            'title' => 'nullable|max:100',
+            'link' => 'nullable|max:255',
+            'details' => 'nullable|max:255',
         ]);
         $this->repository->store($request);
         return redirect()->route('back.slider.index')->withSuccess(__('New Slider Added Successfully.'));
@@ -91,11 +91,11 @@ class SliderController extends Controller
     public function update(ImageUpdateRequest $request, Slider $slider)
     {
         $request->validate([
-            'title' => 'required|max:100',
-            'link' => 'required|max:255',
+            'title' => 'nullable|max:100',
+            'link' => 'nullable|max:255',
             'logo' => 'image',
             'photo' => 'image',
-            'details' => 'required|max:255',
+            'details' => 'nullable|max:255',
         ]);
         $this->repository->update($slider, $request);
         return redirect()->route('back.slider.index')->withSuccess(__('Slider Updated Successfully.'));

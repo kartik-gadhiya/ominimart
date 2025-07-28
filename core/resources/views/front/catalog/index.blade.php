@@ -123,22 +123,22 @@
               </section>
               @endif
 
-              @if ($setting->is_attribute_search == 1)
-              @foreach ($attrubutes as $attrubute)
-              
-              <section class="widget widget-categories card rounded p-4">
-                <h3 class="widget-title">{{ __('Filter by') }} {{$attrubute->name}}</h3>
-                @foreach ($options as $option)
-                @if ($attrubute->keyword == $option->attribute->keyword)
-                <div class="custom-control custom-checkbox">
-                  <input class="custom-control-input option" {{isset($subcategory) && $subcategory->id == $option->id ? 'checked' : ''}}   type="checkbox" value="{{$option->name}}" id="{{$attrubute->id}}{{$option->name}}">
-                  <label class="custom-control-label" for="{{$attrubute->id}}{{$option->name}}">{{$option->name}}<span class="text-muted"></span></label>
-              </div>  
-                @endif
+              {{-- @if ($setting->is_attribute_search == 1)
+                @foreach ($attrubutes as $attrubute)
+                
+                <section class="widget widget-categories card rounded p-4">
+                  <h3 class="widget-title">{{ __('Filter by') }} {{$attrubute->name}}</h3>
+                  @foreach ($options as $option)
+                  @if ($attrubute->keyword == $option->attribute->keyword)
+                  <div class="custom-control custom-checkbox">
+                    <input class="custom-control-input option" {{isset($subcategory) && $subcategory->id == $option->id ? 'checked' : ''}}   type="checkbox" value="{{$option->name}}" id="{{$attrubute->id}}{{$option->name}}">
+                    <label class="custom-control-label" for="{{$attrubute->id}}{{$option->name}}">{{$option->name}}<span class="text-muted"></span></label>
+                </div>  
+                  @endif
+                  @endforeach
+                </section>
                 @endforeach
-              </section>
-              @endforeach
-              @endif
+              @endif --}}
 
               <!-- Widget Brand Filter-->
               <section class="widget widget-categories card rounded p-4">

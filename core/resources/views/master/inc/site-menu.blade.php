@@ -81,13 +81,13 @@
                                             href="{{ route('front.catalog').'?subcategory='.$scategory->slug }}">
                                                 <i class="icon-chevron-right pr-2"></i>
                                                 {{ $scategory->name }}
-                                                @if ($scategory->childcategory->count() > 0)
+                                                {{-- @if ($scategory->childcategory->count() > 0)
                                                     <i class="icon-chevron-down float-right mt-1"></i>
-                                                @endif
+                                                @endif --}}
                                             </a>
 
                                             {{-- Child categories --}}
-                                            @if ($scategory->childcategory->count() > 0)
+                                            {{-- @if ($scategory->childcategory->count() > 0)
                                                 <div class="childcategory-dropdown">
                                                     @foreach ($scategory->childcategory as $childcategory)
                                                         <a class="@if(request('childcategory') == $childcategory->slug) active @endif"
@@ -97,7 +97,7 @@
                                                         </a>
                                                     @endforeach
                                                 </div>
-                                            @endif
+                                            @endif --}}
                                         @endforeach
                                     </div>
                                 @endif

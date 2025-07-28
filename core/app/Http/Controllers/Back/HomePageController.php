@@ -41,13 +41,54 @@ class HomePageController extends Controller
     public function hero_banner_update(Request $request)
     {
         $request->validate([
+            'img1' => 'image|nullable',
+            'img2' => 'image|nullable',
+            'title1' => 'nullable|max:200',
+            'title2' => 'nullable|max:200',
+            'subtitle1' => 'nullable|max:200',
+            'url1' => 'nullable|max:200',
+            'url2' => 'nullable|max:200',
+        ]);
+
+        $data = HomeCutomize::first();
+        $oldBanner = json_decode($data->hero_banner, true) ?? [];
+
+        $input = $request->only(['title1', 'title2', 'subtitle1', 'url1', 'url2']); // text fields
+
+        // Handle image uploads
+        foreach (['img1', 'img2'] as $imageField) {
+            if ($request->hasFile($imageField)) {
+                $input[$imageField] = ImageHelper::handleUploadedImage(
+                    $request->file($imageField),
+                    'images',
+                    $oldBanner[$imageField] ?? null
+                );
+            } else {
+                // Keep old image
+                if (isset($oldBanner[$imageField])) {
+                    $input[$imageField] = $oldBanner[$imageField];
+                }
+            }
+        }
+
+        $data->hero_banner = json_encode($input, true);
+        $data->update();
+
+        return redirect()->back()->withSuccess(__('Banner updated successfully.'));
+    }
+
+
+    /*
+    public function hero_banner_update(Request $request)
+    {
+        $request->validate([
             'img1' => 'image',
             'img2' => 'image',
-            'title1' => 'required|max:200',
-            'title2' => 'required|max:200',
-            'subtitle1' => 'required|max:200',
-            'url1' => 'required|max:200',
-            'url2' => 'required|max:200',
+            'title1' => 'nullable|max:200',
+            'title2' => 'nullable|max:200',
+            'subtitle1' => 'nullable|max:200',
+            'url1' => 'nullable|max:200',
+            'url2' => 'nullable|max:200',
 
         ]);
         $all_images_names = ['img1','img2'];
@@ -65,17 +106,20 @@ class HomePageController extends Controller
         foreach(json_decode($data->hero_banner,true) as $key => $value){
             if(isset($input[$key])){
                 $input[$key] =  $input[$key];
-            }else{
+            }
+            else{
                 $input[$key] = $value;
             }
         }
 
 
+        dd($input);
         $data->hero_banner = json_encode($input,true);
         $data->update();
         return redirect()->back()->withSuccess(__('Banner Update Successfully'));
 
     }
+    */
     public function first_banner_update(Request $request)
     {
         $request->validate([

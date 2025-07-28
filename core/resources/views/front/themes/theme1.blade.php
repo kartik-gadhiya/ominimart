@@ -262,6 +262,7 @@
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="brand-slider owl-carousel">
+                            {{-- @dd($brands) --}}
                             @foreach ($brands as $brand)
                                 <div class="slider-item">
                                     <a class="text-center"

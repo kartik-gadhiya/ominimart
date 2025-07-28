@@ -313,7 +313,7 @@ $(function ($) {
             dots: false,
             autoplayTimeout: 6000,
             smartSpeed: 1200,
-            loop: true,
+            loop: false,
             thumbs: false,
             margin: 15,
             responsive: {

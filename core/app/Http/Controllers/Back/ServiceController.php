@@ -60,7 +60,7 @@ class ServiceController extends Controller
     {
         $request->validate([
             'title' => 'required|max:100',
-            'details' => 'required',
+            'details' => 'nullable',
             'photo' => 'required|image',
         ]);
         $this->repository->store($request);
@@ -89,7 +89,7 @@ class ServiceController extends Controller
     {
         $request->validate([
             'title' => 'required|max:100',
-            'details' => 'required',
+            'details' => 'nullable',
             'photo' => 'image',
         ]);
         $this->repository->update($service, $request);

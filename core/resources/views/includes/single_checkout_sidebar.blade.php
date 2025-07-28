@@ -147,18 +147,27 @@
                 @php
                     $gateways = DB::table('payment_settings')->whereStatus(1)->get();
                 @endphp
-                <select class="form-control payment_gateway" required>
-                    <option value="" selected disabled>{{ __('Select a payment method') }}</option>
-                    @foreach ($gateways as $gateway)
-                        @if (PriceHelper::CheckDigitalPaymentGateway())
-                            @if ($gateway->unique_keyword != 'cod')
+
+                @if ($gateways->count() === 1)
+                    {{-- Only one gateway – use hidden input --}}
+                    <input type="hidden" name="payment_gateway" class="payment_gateway" value="{{ $gateways[0]->unique_keyword }}">
+                    <p><strong>Payment Method:</strong> {{ $gateways[0]->name }}</p>
+                @else
+                    {{-- Multiple gateways – show dropdown --}}
+                    <select name="payment_gateway" class="form-control payment_gateway" required>
+                        <option value="" selected disabled>{{ __('Select a payment method') }}</option>
+                        @foreach ($gateways as $gateway)
+                            @if (PriceHelper::CheckDigitalPaymentGateway())
+                                @if ($gateway->unique_keyword != 'cod')
+                                    <option value="{{ $gateway->unique_keyword }}">{{ $gateway->name }}</option>
+                                @endif
+                            @else
                                 <option value="{{ $gateway->unique_keyword }}">{{ $gateway->name }}</option>
                             @endif
-                        @else
-                            <option value="{{ $gateway->unique_keyword }}">{{ $gateway->name }}</option>
-                        @endif
-                    @endforeach
-                </select>
+                        @endforeach
+                    </select>
+                @endif
+
 
                 @if ($setting->is_privacy_trams == 1)
                     <div class="form-group mt-4">
