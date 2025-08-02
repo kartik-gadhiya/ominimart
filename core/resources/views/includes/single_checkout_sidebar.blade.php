@@ -37,13 +37,27 @@
                 </tr>
             @endif
 
-            @if ($discount)
+            {{-- @if ($discount)
                 <tr>
                     <td>{{ __('Coupon discount') }}:</td>
-                    <td class="text-danger">-
-                        {{ PriceHelper::setCurrencyPrice($discount ? $discount['discount'] : 0) }}</td>
+                    <td class="text-danger">- {{ PriceHelper::setCurrencyPrice($discount ? $discount['discount'] : 0) }}</td>
                 </tr>
-            @endif
+            @endif --}}
+            @php
+                $codeTitle = $discount['code']['title'] ?? '';
+            @endphp
+
+            <tr id="coupon_discount_row" class="{{ $discount ? '' : 'd-none' }}">
+                <td>
+                    {{ __('Coupon discount') }}
+                    <span id="coupon_code_wrap" class="{{ $codeTitle ? '' : 'd-none' }}">
+                        (<span id="coupon_code_label">{{ $codeTitle }}</span>)
+                    </span>:
+                </td>
+                <td class="text-danger">
+                    - <span id="coupon_amount">{{ PriceHelper::setCurrencyPrice($discount['discount'] ?? 0) }}</span>
+                </td>
+            </tr>
 
             @if ($shipping)
                 <tr class="d-none set__shipping_price_tr">
@@ -52,14 +66,6 @@
                         {{ PriceHelper::setCurrencyPrice($shipping ? $shipping->price : 0) }}</td>
                 </tr>
             @endif
-            {{-- @if (isset($delivery_charge) && $delivery_charge > 0)
-                <tr class="set__delivery_price_tr">
-                    <td>{{ __('Delivery Charge') }}:</td>
-                    <td class="text-gray-dark set__delivery_price">
-                        {{ PriceHelper::setCurrencyPrice($delivery_charge) }}
-                    </td>
-                </tr>
-            @endif --}}
             <tr>
                 <td>{{ __('Delivery Charge') }}</td>
                 <td class="text-gray-dark set__delivery_price">
@@ -73,6 +79,31 @@
                 </td>
             </tr>
         </table>
+         <div class="column">
+                <form class="coupon-form d-flex" method="post" id="coupon_form" action="{{ route('front.promo.submit') }}">
+                    @csrf
+                    <input class="form-control form-control-sm" name="code" type="text" placeholder="{{ __('Coupon code') }}" required>
+                    <button class="btn btn-primary btn-sm" type="submit"><span>{{ __('Apply Coupon') }}</span></button>
+                </form>
+            </div>
+
+            {{-- <div class="mt-2 text-right text-lg column {{ Session::has('coupon') ? '' : 'd-none' }}">
+                <span class="text-muted">{{ __('Discount') }} ({{ Session::has('coupon') ? Session::get('coupon')['code']['title'] : '' }}) : </span>
+                <span class="text-gray-dark">{{ PriceHelper::setCurrencyPrice(Session::has('coupon') ? Session::get('coupon')['discount'] : 0) }}</span>
+                <a class="remove-from-cart btn btn-danger btn-sm " href="{{ route('front.promo.destroy') }}" data-toggle="tooltip" title="Remove item"><i class="icon-x"></i></a>
+            </div> --}}
+            <div id="coupon_summary" class="mt-2 text-right text-lg column {{ Session::has('coupon') ? '' : 'd-none' }}">
+                <span class="text-muted">
+                    {{ __('Discount') }}
+                    (<span id="ajax_coupon_title">{{ Session::get('coupon')['code']['title'] ?? '' }}</span>) :
+                </span>
+                <span class="text-gray-dark">
+                    <span id="ajax_coupon_discount">{{ PriceHelper::setCurrencyPrice(Session::get('coupon')['discount'] ?? 0) }}</span>
+                </span>
+                <a class="remove-from-cart btn btn-danger btn-sm" href="{{ route('front.promo.destroy') }}" data-toggle="tooltip" title="Remove item">
+                    <i class="icon-x"></i>
+                </a>
+            </div>
     </section>
 
     {{-- @if (PriceHelper::CheckDigital() == true)

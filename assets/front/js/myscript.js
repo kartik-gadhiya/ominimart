@@ -1108,7 +1108,54 @@ $(function ($) {
                 url: url,
                 data: form.serialize(),
                 success: function (data) {
+                    console.log("Coupon");
+                    console.log(data);
+                    
                     if (data.status == true) {
+                        // Update coupon display
+                        // if (data.cp_data) {
+                        //     const discount = data.cp_data.discount;
+                        //     const code = data.cp_data.code.code_name;
+
+                        //     // Update values in DOM
+                        //     $("#coupon_amount").text(`$${parseFloat(discount).toFixed(2)}`);
+                        //     $("#coupon_code_label").text(code);
+
+                        //     // Show the row if it was hidden
+                        //     $("#coupon_discount_row").removeClass("d-none");
+
+                        //     const cp = data.cp_data || {};
+                        //     const discount = parseFloat(cp.discount ?? 0);
+                        //     const codeTitle = cp.code?.title ?? '';
+
+                        //     // Inject values
+                        //     if (discount > 0 && codeTitle) {
+                        //         $("#ajax_coupon_title").text(codeTitle);
+                        //         $("#ajax_coupon_discount").text(`$${discount.toFixed(2)}`);
+                        //         $("#coupon_summary").removeClass("d-none");
+                        //     }
+                        // }
+                        if (data.cp_data) {
+                            const cp = data.cp_data;
+                            const discount = parseFloat(cp.discount ?? 0);
+                            const codeName = cp.code?.code_name ?? '';
+                            const codeTitle = cp.code?.title ?? '';
+
+                            // Update row-based discount (e.g., table row)
+                            if (discount > 0) {
+                                $("#coupon_amount").text(`$${discount.toFixed(2)}`);
+                                $("#coupon_code_label").text(codeName);
+                                $("#coupon_discount_row").removeClass("d-none");
+                            }
+
+                            // Update summary section (e.g., right-side cart summary)
+                            if (codeTitle) {
+                                $("#ajax_coupon_title").text(codeTitle);
+                                $("#ajax_coupon_discount").text(`$${discount.toFixed(2)}`);
+                                $("#coupon_summary").removeClass("d-none");
+                            }
+                        }
+
                         successNotification(data.message);
                         $("#view_cart_load").load(
                             $("#cart_view_load").attr("data-target")

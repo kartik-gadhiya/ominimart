@@ -43,7 +43,7 @@ class CartRepository
 
         $qty = isset($input['quantity']) ? $input['quantity'] : 1;
 
-       
+
 
         $qty = is_numeric($qty) ? $qty : 1;
 
@@ -61,8 +61,8 @@ class CartRepository
         $cart = Session::get('cart');
 
         $item = Item::where('id', $input['item_id'])->select('id', 'name', 'photo', 'discount_price', 'previous_price', 'slug', 'item_type', 'license_name', 'license_key', 'stock')->first();
-       
-        
+
+
         if ($item->item_type == 'normal') {
             if ($item->stock < (int)$request->quantity) {
                 $data = ['message' => 'Product Out Of Stock', 'status' => 'outStock'];
@@ -70,7 +70,7 @@ class CartRepository
             }
         }
 
-        
+
 
 
         $single = isset($request->type) ? ($request->type == '1' ? 1 : 0) : 0;
@@ -115,11 +115,10 @@ class CartRepository
             $input['option_name'] = $option_name;
             $input['option_id'] = $option_id;
 
-            
+
 
             if ($request->quantity != 'NaN') {
                 $qty = $request->quantity;
-                
             } else {
                 $qty = 1;
                 $qty_check = 1;
@@ -220,7 +219,7 @@ class CartRepository
             } else {
                 $cart[$item->id . '-' . $cart_item_key]['qty'] +=  $qty;
             }
-           
+
             if ($item->item_type == 'normal') {
 
                 if ($item->stock < (int)$cart[$item->id . '-' . $cart_item_key]['qty']) {
@@ -228,7 +227,7 @@ class CartRepository
                     return $data;
                 }
             }
-           
+
 
             Session::put('cart', $cart);
 
@@ -283,12 +282,13 @@ class CartRepository
 
             return [
                 'status'  => true,
-                'message' => __('Promo code found!')
+                'message' => __('Promo code applied successfully!'),
+                'cp_data' => $coupon
             ];
         } else {
             return [
                 'status'  => false,
-                'message' => __('No coupon code found')
+                'message' => __('Sorry, this promo code does not exist.')
             ];
         }
     }

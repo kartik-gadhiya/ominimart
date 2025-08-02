@@ -1,0 +1,15 @@
+## Update stock ##
+UPDATE `items` SET `stock` = 100;
+
+
+## run command for genrate sku ##
+php artisan product:sku
+
+## Randomly assign is_type ##
+UPDATE `items` SET `is_type` = ELT(FLOOR(1 + (RAND() * 5)), 'best', 'flash_deal', 'top', 'new', 'feature');
+
+
+## assign item_type ##
+
+UPDATE `items` SET `item_type` = 'normal';
+
