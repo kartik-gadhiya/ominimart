@@ -149,6 +149,40 @@ class CsvProductController extends Controller
                     $childcategoryName = trim($line[33]);
                     $brandName = trim($line[34]);
 
+                    // Define a mapping of CSV values to admin panel values
+                    $categoryMapping = [
+                        'Women' => 'Perfumes',
+                        'Men' => 'Perfumes',
+                    ];
+
+                    $subcategoryMapping = [
+                        'Fragrance' => [
+                            'Women' => 'Women Perfumes',
+                            'Men' => 'Men Perfumes',
+                        ],
+                    ];
+
+                    // Get values from CSV
+                    $csvCategory = trim($categoryName);       // e.g., "Women"
+                    $csvSubcategory = trim($subcategoryName); // e.g., "Fragrance"
+
+                    // Map to real category and subcategory names
+                    $mappedCategoryName = $categoryMapping[$csvCategory] ?? null;
+                    $mappedSubcategoryName = $subcategoryMapping[$csvSubcategory][$csvCategory] ?? null;
+
+                    // Category lookup
+                    $category = $mappedCategoryName
+                        ? Category::where('name', $mappedCategoryName)->first()
+                        : null;
+                    $category_id = $category?->id ?? 0;
+
+                    // Subcategory lookup (only within found category)
+                    $subcategory = $mappedSubcategoryName && $category
+                        ? SubCategory::where('name', $mappedSubcategoryName)->where('category_id', $category->id)->first()
+                        : null;
+                    $subcategory_id = $subcategory?->id ?? 0;
+
+                    /*
                     // Category lookup
                     $category = $categoryName
                         ? Category::where('name', $categoryName)->first()
@@ -166,6 +200,7 @@ class CsvProductController extends Controller
                         ? ChieldCategory::where('name', $childcategoryName)->where('subcategory_id', $subcategory->id)->first()
                         : null;
                     $childcategory_id = $childcategory?->id ?? 0;
+                    */
 
                     // Brand lookup (no hierarchy assumed)
                     $brand = $brandName
@@ -177,7 +212,7 @@ class CsvProductController extends Controller
 
                     $input['category_id'] = $category_id;
                     $input['subcategory_id'] = $subcategory_id;
-                    $input['childcategory_id'] = $childcategory_id;
+                    $input['childcategory_id'] = $childcategory_id ?? null;
                     $input['brand_id'] = $brand_id;
                     $input['tax_id'] = $line[4];
                     $input['name'] = $line[6];
