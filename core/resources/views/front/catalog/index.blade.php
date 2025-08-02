@@ -70,7 +70,7 @@
             <div class="sidebar-toggle position-left"><i class="icon-filter"></i></div>
             <aside class="sidebar sidebar-offcanvas position-left"><span class="sidebar-close"><i class="icon-x"></i></span>
               <!-- Widget Categories-->
-              <section class="widget widget-categories card rounded p-4">
+              {{-- <section class="widget widget-categories card rounded p-4">
                 <h3 class="widget-title">{{__('Shop Categories')}}</h3>
                 <ul id="category_list" class="category-scroll">
                     @foreach ($categories as $getcategory)
@@ -96,7 +96,7 @@
                       </li>
                     @endforeach
                 </ul>
-              </section>
+              </section> --}}
 
               @if ($setting->is_range_search == 1)
                    <!-- Widget Price Range-->
