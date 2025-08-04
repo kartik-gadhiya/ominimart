@@ -13,7 +13,7 @@ class NukeApp extends Command
      *
      * @var string
      */
-    protected $signature = 'app:nuke-app';
+    protected $signature = 'nuke:app';
 
     /**
      * The console command description.
