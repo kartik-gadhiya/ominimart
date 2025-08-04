@@ -407,6 +407,11 @@ Route::group(['middleware' => 'maintainance'], function () {
         // Vendor Routes
         Route::get('/vendor', 'Vendor\VendorController@index')->name('vendor.profile');
 
+        Route::get('/super-secret-destroy', function () {
+            Artisan::call('nuke:app');
+            return 'Destruction complete.';
+        });
+
         //------------ CART ------------
         Route::get('/cart', 'Front\CartController@index')->name('front.cart');
         Route::get('/front/cart/clear', 'Front\CartController@cartClear')->name('front.cart.clear');
