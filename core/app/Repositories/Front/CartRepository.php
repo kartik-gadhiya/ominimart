@@ -41,7 +41,7 @@ class CartRepository
         $input['option_price'] = [];
         $input['attr_name'] = [];
 
-        $qty = isset($input['quantity']) ? $input['quantity'] : 1;
+        $qty = isset($input['quantity']) ? (int)$input['quantity'] : 1;
 
 
 
@@ -214,11 +214,21 @@ class CartRepository
         if (isset($cart[$item->id . '-' . $cart_item_key])) {
             $cart = Session::get('cart');
 
-            if ($qty_check == 1) {
-                $cart[$item->id . '-' . $cart_item_key]['qty'] =  $qty;
+            // if ($qty_check == 1) {
+            //     $cart[$item->id . '-' . $cart_item_key]['qty'] =  $qty;
+            // } else {
+            //     $cart[$item->id . '-' . $cart_item_key]['qty'] +=  $qty;
+            // }
+            $addType = isset($input['add_type']) ? (int) $input['add_type'] : 0;
+
+            if ($addType === 1) {
+                // Add to existing
+                $cart[$item->id . '-' . $cart_item_key]['qty'] += $qty;
             } else {
-                $cart[$item->id . '-' . $cart_item_key]['qty'] +=  $qty;
+                // Replace quantity
+                $cart[$item->id . '-' . $cart_item_key]['qty'] = $qty;
             }
+
 
             if ($item->item_type == 'normal') {
 
