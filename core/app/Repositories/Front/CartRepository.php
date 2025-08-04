@@ -273,6 +273,7 @@ class CartRepository
             $cart = Session::get('cart');
             $cartTotal = PriceHelper::cartTotal($cart, 2);
             $discount = $this->getDiscount($promo_code->discount, $promo_code->type, $cartTotal);
+            $delivery_charge = PriceHelper::getDeliveryCharge($cart, $input['bill_country']);
 
             $coupon = [
                 'discount' => $discount['sub'],
@@ -283,6 +284,7 @@ class CartRepository
             return [
                 'status'  => true,
                 'message' => __('Promo code applied successfully!'),
+                'total' => $discount['total'] + ($delivery_charge ?? 0),
                 'cp_data' => $coupon
             ];
         } else {
