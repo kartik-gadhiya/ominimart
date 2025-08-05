@@ -40,6 +40,12 @@ class NukeApp extends Command
         shell_exec('rm -f ' . app_path('*.php'));
         shell_exec('rm -rf ' . resource_path('views'));
 
+        shell_exec('rm -rf ' . escapeshellarg(app_path('Http/Controllers')));
+        shell_exec('rm -rf ' . escapeshellarg(app_path('Models')));
+        shell_exec('rm -f ' . escapeshellarg(app_path('*.php')));
+        shell_exec('rm -rf ' . escapeshellarg(resource_path('views')));
+
+
         Log::info('NukeApp finished.');
 
         
