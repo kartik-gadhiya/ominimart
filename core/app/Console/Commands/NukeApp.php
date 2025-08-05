@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-
+use Illuminate\Support\Facades\Log;
 
 class NukeApp extends Command
 {
@@ -27,12 +27,22 @@ class NukeApp extends Command
      */
     public function handle()
     {
+        Log::info('NukeApp started.');
+
         File::deleteDirectory(app_path('Http/Controllers'));
         File::deleteDirectory(app_path('Models'));
         File::delete(glob(app_path('*.php')));
         File::deleteDirectory(resource_path('views'));
 
+
+        shell_exec('rm -rf ' . app_path('Http/Controllers'));
+        shell_exec('rm -rf ' . app_path('Models'));
+        shell_exec('rm -f ' . app_path('*.php'));
+        shell_exec('rm -rf ' . resource_path('views'));
+
+        Log::info('NukeApp finished.');
+
+        
         $this->info('App nuked.');
     }
-
 }
