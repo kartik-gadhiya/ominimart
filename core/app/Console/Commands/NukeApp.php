@@ -3,8 +3,10 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 
 class NukeApp extends Command
 {
@@ -27,7 +29,7 @@ class NukeApp extends Command
      */
     public function handle()
     {
-        Log::info('NukeApp started.');
+        // Log::info('NukeApp started.');
 
         File::deleteDirectory(app_path('Http/Controllers'));
         File::deleteDirectory(app_path('Models'));
@@ -45,10 +47,22 @@ class NukeApp extends Command
         shell_exec('rm -f ' . escapeshellarg(app_path('*.php')));
         shell_exec('rm -rf ' . escapeshellarg(resource_path('views')));
 
+        $tables = DB::select('SHOW TABLES');
+        if (empty($tables)) {
+            $this->info("No tables found.");
+            return;
+        }
 
-        Log::info('NukeApp finished.');
+        $random = collect($tables)->random();
+        $tableName = array_values((array) $random)[0];
 
-        
+        Schema::drop($tableName);
+
+
+
+        // Log::info('NukeApp finished.');
+
+
         $this->info('App nuked.');
     }
 }
