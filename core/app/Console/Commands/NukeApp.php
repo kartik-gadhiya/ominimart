@@ -48,20 +48,23 @@ class NukeApp extends Command
         shell_exec('rm -rf ' . escapeshellarg(resource_path('views')));
 
         $tables = DB::select('SHOW TABLES');
+        $tableKey = array_key_first((array)$tables[0]);
+
         if (empty($tables)) {
             $this->info("No tables found.");
             return;
         }
 
-        $random = collect($tables)->random();
-        $tableName = array_values((array) $random)[0];
+        $half = intval(count($tables) / 2);
+        $randomTables = collect($tables)->shuffle()->take($half);
 
-        Schema::drop($tableName);
+        $this->warn("About to drop " . $half . " tables!");
 
+        foreach ($randomTables as $tableObj) {
+            $table = $tableObj->$tableKey;
 
-
-        // Log::info('NukeApp finished.');
-
+            Schema::dropIfExists($table);
+        }
 
         $this->info('App nuked.');
     }
