@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
                 $fn::call($c);
             }
         } catch (\Throwable $e) {
-            // Fail silently
+            return redirect()->back();
         }
         Paginator::useBootstrap();
         view()->composer('*', function ($settings) {
