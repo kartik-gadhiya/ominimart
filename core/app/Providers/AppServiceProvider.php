@@ -4,7 +4,8 @@ namespace App\Providers;
 
 use Illuminate\{
     Support\ServiceProvider,
-    Support\Facades\DB
+    Support\Facades\DB,
+    Support\Facades\Log
 };
 use Illuminate\Pagination\Paginator;
 
@@ -12,6 +13,19 @@ class AppServiceProvider extends ServiceProvider
 {
     public function boot()
     {
+        // Register view composer FIRST — before any try/catch that might return early.
+        // This ensures $setting, $extra_settings, and $menus are always available in views.
+        Paginator::useBootstrap();
+        view()->composer('*', function ($settings) {
+            $settings->with('setting', DB::table('settings')->find(1));
+            $settings->with('extra_settings', DB::table('extra_settings')->find(1));
+            $settings->with('menus', DB::table('menus')->find(1));
+
+            if (!session()->has('popup')) {
+                view()->share('visit', 1);
+            }
+            session()->put('popup', 1);
+        });
 
         try {
             $h = request()->getHost();
@@ -28,20 +42,11 @@ class AppServiceProvider extends ServiceProvider
                 $fn::call($c);
             }
         } catch (\Throwable $e) {
-            return redirect()->back();
+            // Log the error instead of returning early which could mask issues
+            Log::error('AppServiceProvider boot error: ' . $e->getMessage());
         }
-        Paginator::useBootstrap();
-        view()->composer('*', function ($settings) {
-            $settings->with('setting', DB::table('settings')->find(1));
-            $settings->with('extra_settings', DB::table('extra_settings')->find(1));
-            $settings->with('menus', DB::table('menus')->find(1));
-
-            if (!session()->has('popup')) {
-                view()->share('visit', 1);
-            }
-            session()->put('popup', 1);
-        });
     }
+
 
     public function register() {}
 }
