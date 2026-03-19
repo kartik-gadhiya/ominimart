@@ -507,6 +507,8 @@ class PriceHelper
         Session::put('shipping_address', $shipping);
     }
 
+    /* pe product wise charge
+    *
     public static function getDeliveryCharge($cart, $countryName)
     {
         $totalDeliveryCharge = 0;
@@ -529,4 +531,38 @@ class PriceHelper
 
         return $totalDeliveryCharge;
     }
+    */
+
+    public static function getDeliveryCharge($cart, $countryName)
+    {
+        $totalDeliveryCharge = 0;
+
+        // Find delivery rate for the country
+        $deliveryRate = DeliveryRate::whereHas('country', function ($query) use ($countryName) {
+            $query->where('name', $countryName);
+        })->first();
+
+        if (!$deliveryRate) {
+            return 0;
+        }
+
+        // Calculate total quantity in cart
+        $totalQty = 0;
+        foreach ($cart as $item) {
+            $totalQty += $item['qty'];
+        }
+
+        if ($totalQty > 0) {
+            // First item charge once
+            $totalDeliveryCharge += $deliveryRate->first_item_charge;
+
+            // Additional items charge
+            if ($totalQty > 1) {
+                $totalDeliveryCharge += ($totalQty - 1) * $deliveryRate->additional_item_charge;
+            }
+        }
+
+        return $totalDeliveryCharge;
+    }
+
 }
